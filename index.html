@@ -1058,6 +1058,28 @@ function boot(){
     const sp=$('#splash');setTimeout(()=>{if(sp)sp.remove();go('home');},600);
   });
 }
+// ---------- 폰 뒤로가기: 바로 앞 화면으로 ----------
+const NAV={stack:[],armed:false,silent:false};
+function hPush(){try{if(HAS_GS&&google.script.history)google.script.history.push({nav:Date.now()},{}, '');else history.pushState({nav:Date.now()},'');}catch(e){}}
+function navArm(){if(NAV.armed)return;NAV.armed=true;hPush();}
+function navGo(v){NAV.silent=true;try{go(v);}finally{NAV.silent=false;}}
+function navBack(){
+  const d=$('#dim');if(d){d.remove();return true;}
+  if(VIEW==='set'&&CUR&&CUR.done){closeModal();CUR=null;NAV.stack=[];navGo('home');return true;}
+  if($('#mdl')){closeModal();return true;}
+  if(VIEW==='set'&&CUR){quitSet();return true;}
+  while(NAV.stack.length){const v=NAV.stack.pop();if(v&&v!==VIEW&&v!=='set'){navGo(v);return true;}}
+  if(VIEW!=='home'){navGo('home');return true;}
+  return false;
+}
+function onBack(){NAV.armed=false;if(navBack())navArm();}
+(function(){
+  const _go=go;
+  go=function(v){if(!NAV.silent){if(v==='home')NAV.stack=[];else if(VIEW&&VIEW!==v&&VIEW!=='set')NAV.stack.push(VIEW);}return _go(v);};
+  document.addEventListener('pointerdown',navArm,true);
+  document.addEventListener('keydown',navArm,true);
+  try{if(HAS_GS&&google.script.history)google.script.history.setChangeHandler(onBack);else window.addEventListener('popstate',onBack);}catch(e){}
+})();
 if(typeof document!=='undefined') window.addEventListener('load',boot);
 
 
