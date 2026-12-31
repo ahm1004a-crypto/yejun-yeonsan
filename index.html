@@ -565,7 +565,8 @@ body{background:linear-gradient(180deg,#2f3fd8 0%,#3a25b0 55%,#22106a 100%) fixe
 .du-ctl{flex:none;height:clamp(126px,20vh,168px);display:flex;gap:10px;align-items:center;padding:4px 10px calc(env(safe-area-inset-bottom) + 8px);box-sizing:border-box}
 .joy{flex:none;height:100%;aspect-ratio:1;max-width:42vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,.05));border:3px solid rgba(255,255,255,.35);position:relative;touch-action:none;box-sizing:border-box}
 .joy i{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fbcff,#2f7bff);border:3px solid #120a2a;box-shadow:0 3px 0 #120a2a;box-sizing:border-box}
-.joy b{position:absolute;font-size:11px;color:rgba(255,255,255,.6);pointer-events:none}.j-n{top:3px;left:50%;transform:translateX(-50%)}.j-s{bottom:3px;left:50%;transform:translateX(-50%)}.j-w{left:5px;top:50%;transform:translateY(-50%)}.j-e{right:5px;top:50%;transform:translateY(-50%)}
+.joy b{position:absolute;font-size:11px;color:rgba(255,255,255,.6);pointer-events:none}.du-cv{position:relative}.du-msg{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);max-width:94%;background:rgba(18,10,42,.88);color:#fff;font:800 13px/1.2 'Noto Sans KR',sans-serif;padding:5px 12px;border-radius:999px;border:2px solid #ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s;pointer-events:none}.du-msg.on{opacity:1}.joy{transition:opacity .2s,filter .2s}.joy.off{opacity:.32;filter:grayscale(.8)}.joy.on{border-color:#ffd23f;animation:joyOn 1s ease-in-out infinite}.joy.on i{background:radial-gradient(circle at 35% 30%,#fff3a0,#ffb800)}@keyframes joyOn{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.75)}50%{box-shadow:0 0 0 9px rgba(255,210,63,0)}}.joy.bump{animation:joyBump .3s}@keyframes joyBump{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.joy .j-nw,.joy .j-ne,.joy .j-sw,.joy .j-se{font-size:9px}.j-nw{top:15%;left:15%}.j-ne{top:15%;right:15%}.j-sw{bottom:15%;left:15%}.j-se{bottom:15%;right:15%}button.du-sup{padding:0;cursor:pointer;color:#fff;font:inherit}.du-sup.use{animation:joyOn 1s ease-in-out infinite}.du-tm b{font-size:19px}
+.j-n{top:3px;left:50%;transform:translateX(-50%)}.j-s{bottom:3px;left:50%;transform:translateX(-50%)}.j-w{left:5px;top:50%;transform:translateY(-50%)}.j-e{right:5px;top:50%;transform:translateY(-50%)}
 .du-o{flex:1;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
 .du-o button,.dd-o button{position:relative;min-width:0;border:3px solid #120a2a;border-radius:14px;background:linear-gradient(#fff,#e4e8ff);color:#1a1046;font:900 24px/1 'Lilita One','Noto Sans KR',sans-serif;box-shadow:0 4px 0 #120a2a;touch-action:manipulation;cursor:pointer;overflow:hidden;padding:0 4px}
 .du-o button small{position:absolute;left:6px;top:4px;font:800 11px/1 sans-serif;color:#7a7fa8}
@@ -1634,7 +1635,7 @@ function btLobby(msg){
   let h=topbar('브롤연산',{back:"go('home')"});
   h+='<div class="bl">'+(msg?'<div class="btmsg">'+msg+'</div>':'')+
     '<div class="bl-top"><div>🔑 <b>'+k+'</b></div><div>🏆 승리 <b>'+(S.bwin||0)+'</b></div></div>'+
-    '<div class="bl-card md"><div class="bl-ic">⚔️</div><div class="bl-t">혼자 하기 · 1대1 결투</div><div class="bl-r">조이스틱으로 움직이고, 문제를 맞히면 탄약이 차서 가까운 적을 자동 공격!<br>보석 '+DU.WIN+'개 모으고 '+DU.CD+'초 버티면 승리</div>'+
+    '<div class="bl-card md"><div class="bl-ic">⚔️</div><div class="bl-t">혼자 하기 · 1대1 결투</div><div class="bl-r">문제를 맞힐 때마다 조이스틱으로 1칸! 적 옆으로 가면 공격, 3연속 정답은 슈퍼<br>'+DT.TURNS+'문제 안에 보석 '+DU.WIN+'개 모으고 '+DT.HOLD+'턴 지키면 승리</div>'+
     '<button class="btn btgo" '+(k>0?'':'disabled')+' onclick="duStart()">'+(k>0?'혼자 하기 🔑1':'열쇠가 없어요')+'</button></div>'+
     '<div class="bl-card md duo"><div class="bl-ic">🤝</div><div class="bl-t">둘이 하기 · 마주 보고 대결</div><div class="bl-r">폰을 가운데 두고 마주 앉아요. 내 문제를 먼저 맞히면 공격, 틀리면 잠깐 멈춤!</div>'+
     '<div class="bl-gs"><label>위 사람 '+gsel('ddGt')+'</label><label>아래 사람 '+gsel('ddGb')+'</label></div>'+
@@ -1652,46 +1653,93 @@ function btQuit(){
 }
 function btReward(tr,win){const lv0=lvOf();if(win)S.bwin=(S.bwin||0)+1;S.tro=(S.tro||0)+tr;const lv1=lvOf();if(lv1>lv0){S.lvq=S.lvq||[];for(let k=lv0+1;k<=lv1;k++)S.lvq.push(k);}save();}
 
-// ---------- 혼자 하기 : 1대1 결투 ----------
-function duUnit(team,ci){const s=duSpawn(team);return {team,ci,x:s[0],y:s[1],px:s[0],py:s[1],hp:DU.HP,g:0,ammo:team==='B'?1:0,sup:0,dead:0,fl:0,kos:0,face:1};}
+// ---------- 혼자 하기 : 1대1 결투 (완전 턴제: 정답 1번 = 조이스틱 1칸) ----------
+// 실시간 요소 없음. 정답 → 조이스틱이 켜지고 방향 1번 = 정확히 1칸(적이 그 칸에 있으면 공격). 오답 → 적이 2번 행동(가까우면 공격)
+const DT={TURNS:30,HOLD:3,ATK:34,SUPER:60,BOT:20,RESP:2,GEMEVERY:2};
+function duUnit(team,ci){const s=duSpawn(team);return {team,ci,x:s[0],y:s[1],px:s[0],py:s[1],hp:DU.HP,g:0,dead:0,fl:0,kos:0,face:1};}
 function duStart(){
   if(!(S.keys>0))return;if(!duMapOK())console.warn('map not connected');
   S.keys--;save();
   const me=S.bsel||0,pool=[...Array(CHARS.length).keys()].filter(i=>i!==me);
-  BT={mode:'solo',run:true,pause:false,clock:0,t:DU.TIME,cd:null,lead:null,me:duUnit('B',me),bot:duUnit('R',pool[R(0,pool.length-1)]),gems:[],shots:[],fx:[],q:null,lockT:0,ok:0,ng:0,combo:0,stepT:0,botT:1.2,botShotT:3,fireT:0,gemT:1.5,joy:{dx:0,dy:0},keys:{},last:performance.now(),raf:0,T:40,ox:0,oy:0};
+  BT={mode:'solo',run:true,pause:false,clock:0,left:DT.TURNS,turn:0,phase:'q',busy:false,hold:null,lead:null,me:duUnit('B',me),bot:duUnit('R',pool[R(0,pool.length-1)]),gems:[],shots:[],fx:[],q:null,ok:0,ng:0,combo:0,sup:false,last:performance.now(),raf:0,T:40,ox:0,oy:0};
+  duSpawnGem();duSpawnGem();
   VIEW='battle';
   render('<div class="du"><div class="du-hud"><button class="du-x" onclick="btQuit()">✕</button><div class="du-pill B">'+GEM_SVG(22)+'<b id="duGB">0</b></div><div class="du-tm"><b id="duT"></b><small id="duCdT"></small></div><div class="du-pill R"><b id="duGR">0</b>'+GEM_SVG(22)+'</div></div>'+
-    '<div class="du-cv" id="duCv"><canvas id="duC"></canvas></div>'+
-    '<div class="du-qr"><div class="du-sup" id="duSup" title="슈퍼"><i></i><span>슈퍼</span></div><div class="du-q" id="duQ"></div></div>'+
-    '<div class="du-ctl"><div class="joy" id="duJoy"><i></i><b class="j-n">▲</b><b class="j-s">▼</b><b class="j-w">◀</b><b class="j-e">▶</b></div><div class="du-o" id="duO"></div></div></div>');
+    '<div class="du-cv" id="duCv"><canvas id="duC"></canvas><div class="du-msg" id="duMsg"></div></div>'+
+    '<div class="du-qr"><button class="du-sup" id="duSup" onclick="duSuper()" title="슈퍼"><i></i><span>슈퍼</span></button><div class="du-q" id="duQ"></div></div>'+
+    '<div class="du-ctl"><div class="joy off" id="duJoy"><i></i><b class="j-n">▲</b><b class="j-s">▼</b><b class="j-w">◀</b><b class="j-e">▶</b><b class="j-nw">◤</b><b class="j-ne">◥</b><b class="j-sw">◣</b><b class="j-se">◢</b></div><div class="du-o" id="duO"></div></div></div>');
   duJoyBind();duSize();duNextQ();duHud();
   BT.raf=requestAnimationFrame(duLoop);
 }
-function duNextQ(){const B=BT;if(!B||!B.run)return;B.q=btQ();const o=$('#duO'),q=$('#duQ');if(!o||!q)return;
-  q.innerHTML=B.q.q;o.innerHTML=B.q.opts.map((v,i)=>'<button onclick="duAns('+i+')"><small>'+(i+1)+'</small>'+esc(String(v))+'</button>').join('');}
+function duSay(t){const m=$('#duMsg');if(!m)return;m.textContent=t||'';m.classList.toggle('on',!!t);}
+function duNextQ(){const B=BT;if(!B||!B.run)return;B.phase='q';B.q=btQ();const o=$('#duO'),q=$('#duQ');if(!o||!q)return;
+  q.innerHTML=B.q.q;o.innerHTML=B.q.opts.map((v,i)=>'<button onclick="duAns('+i+')"><small>'+(i+1)+'</small>'+esc(String(v))+'</button>').join('');duHud();duSay('');}
 function duAns(i){
-  const B=BT;if(!B||!B.run||B.pause||B.mode!=='solo'||!B.q||B.clock<B.lockT||$('#mdl'))return;
-  const btn=document.querySelectorAll('#duO button')[i],me=B.me;
+  const B=BT;if(!B||!B.run||B.pause||B.mode!=='solo'||B.phase!=='q'||B.busy||!B.q||$('#mdl'))return;
+  const btn=document.querySelectorAll('#duO button')[i];
   if(i===B.q.ans){
-    B.ok++;B.combo++;me.ammo=Math.min(3,me.ammo+1);me.sup=Math.min(100,me.sup+10);duDing();
-    if(me.dead<=0&&Math.max(Math.abs(me.x-DU_MINE.x),Math.abs(me.y-DU_MINE.y))<=1){me.g++;duFx('pick',me.x,me.y);duFx('txt',me.x,me.y,'광산 보너스 +1','#e9b8ff');}
-    else duFx('txt',me.x,me.y,'탄약 +1','#ffe14d');
-    if(btn)btn.classList.add('ok');setTimeout(duNextQ,160);
+    B.ok++;B.combo++;if(B.combo>=3&&!B.sup){B.sup=true;B.combo=0;duFx('txt',B.me.x,B.me.y,'슈퍼 준비!','#ffd23f');}
+    duDing();if(btn)btn.classList.add('ok');
+    if(B.me.dead>0){duSay('부활 기다리는 중…');B.busy=true;setTimeout(()=>{B.busy=false;duAfterMe(1);},450);}
+    else{B.phase='move';duSay(B.sup&&duNearBot(2)?'방향 1칸 이동 · 슈퍼도 쓸 수 있어요!':'정답! 조이스틱으로 1칸 이동');}
   }else{
-    B.ng++;B.combo=0;B.lockT=B.clock+1;duTone(160,.25,'square',.07);
-    if(btn){btn.classList.add('ng');setTimeout(()=>btn.classList.remove('ng'),650);}
-    if(B.bot.dead<=0&&me.dead<=0){duShoot(B.bot,me,DU.BOTWRONG,false);duFx('txt',B.bot.x,B.bot.y,'틀렸다! 적의 공격','#ff8080');}
+    B.ng++;B.combo=0;duTone(160,.25,'square',.07);if(btn)btn.classList.add('ng');
+    duSay('틀렸어요! 적의 차례');duAfterMe(2);
   }
   duHud();
 }
+function duNearBot(r){const B=BT;return B.bot.dead<=0&&B.me.dead<=0&&Math.max(Math.abs(B.me.x-B.bot.x),Math.abs(B.me.y-B.bot.y))<=r;}
+function duMove(dx,dy){
+  const B=BT;if(!B||!B.run||B.pause||B.phase!=='move'||B.busy||$('#mdl'))return;
+  const me=B.me,bot=B.bot,tx=me.x+dx,ty=me.y+dy;
+  if(bot.dead<=0&&bot.x===tx&&bot.y===ty){me.face=dx||me.face;duAttack(me,bot,DT.ATK,false);}
+  else if(duCan(me,dx,dy)){me.x=tx;me.y=ty;if(dx)me.face=dx;duPick(me);}
+  else{duSay('막혀 있어요! 다른 방향을 골라요');const j=$('#duJoy');if(j){j.classList.remove('bump');void j.offsetWidth;j.classList.add('bump');setTimeout(()=>j.classList.remove('bump'),320);}duTone(120,.12,'square',.05);return;}
+  B.phase='busy';duAfterMe(1);
+}
+function duSuper(){
+  const B=BT;if(!B||!B.run||B.phase!=='move'||B.busy||!B.sup)return;
+  if(!duNearBot(2)){duSay('슈퍼는 적이 2칸 안에 있을 때 써요');return;}
+  B.sup=false;duFx('super',B.me.x,B.me.y);duAttack(B.me,B.bot,DT.SUPER,true);B.phase='busy';duAfterMe(1);
+}
+function duAttack(from,to,dmg,sup){duShoot(from,to,dmg,sup);duHit(to,dmg,from,sup);}
+function duPick(u){const B=BT,i=B.gems.findIndex(g=>g.x===u.x&&g.y===u.y);if(i>=0){B.gems.splice(i,1);u.g++;duFx('pick',u.x,u.y);if(u===B.me)duDing();}}
+// 내 행동 뒤 적이 n번 행동 → 턴 마무리 → 다음 문제
+function duAfterMe(n){
+  const B=BT;B.busy=true;B.phase='busy';duHud();
+  const acts=[];for(let k=0;k<n;k++)acts.push(()=>duBotAct(n>1));
+  let i=0;const step=()=>{if(!BT||BT!==B||!B.run)return;if(i<acts.length){acts[i++]();duHud();setTimeout(step,340);}else{B.busy=false;duEndTurn();}};
+  setTimeout(step,260);
+}
+function duBotAct(angry){
+  const B=BT,bot=B.bot,me=B.me;if(bot.dead>0)return;
+  // 오답일 때: 나와 2칸 안이면 공격
+  if(angry&&me.dead<=0&&Math.max(Math.abs(me.x-bot.x),Math.abs(me.y-bot.y))<=2){duAttack(bot,me,DT.BOT,false);duFx('txt',bot.x,bot.y,'공격!','#ff8080');return;}
+  let goal;
+  if(B.gems.length)goal=(x,y)=>B.gems.some(g=>g.x===x&&g.y===y);
+  else if(me.dead<=0)goal=(x,y)=>Math.max(Math.abs(x-me.x),Math.abs(y-me.y))===1;
+  else goal=(x,y)=>Math.max(Math.abs(x-DU_MINE.x),Math.abs(y-DU_MINE.y))===1;
+  if(!B.gems.length&&goal(bot.x,bot.y))return;
+  const st=duBFS(bot,goal);
+  if(!(st&&duTry(bot,st[0],st[1]))){const op=DU_D8.filter(([dx,dy])=>duCan(bot,dx,dy));if(op.length){const o=op[R(0,op.length-1)];duTry(bot,o[0],o[1]);}}
+  duPick(bot);
+}
+function duEndTurn(){
+  const B=BT;if(!B||!B.run)return;B.turn++;B.left=Math.max(0,B.left-1);
+  [B.me,B.bot].forEach(u=>{if(u.dead>0){u.dead--;if(u.dead<=0){const s=duSpawn(u.team);if(duOcc(s[0],s[1],u)){const st=duBFS({x:s[0],y:s[1]},(x,y)=>!duOcc(x,y,u));if(st){s[0]+=st[0];s[1]+=st[1];}}u.x=u.px=s[0];u.y=u.py=s[1];u.hp=DU.HP;u.dead=0;duFx('txt',u.x,u.y,'부활!','#fff');duPick(u);}}});
+  if(B.turn%DT.GEMEVERY===0)duSpawnGem();
+  // 보석 10개 이상 + 더 많으면 3턴 지키기(남은 문제보다 길지 않게)
+  const me=B.me,bot=B.bot,lead=me.g>=DU.WIN&&me.g>bot.g?'B':bot.g>=DU.WIN&&bot.g>me.g?'R':null;
+  if(lead){if(B.lead!==lead){B.lead=lead;B.hold=Math.min(DT.HOLD,B.left);}else B.hold--;if(B.hold<=0){duEnd(lead==='B'?'win':'lose');return;}}else{B.lead=null;B.hold=null;}
+  if(B.left<=0){duEnd(me.g>bot.g?'win':me.g<bot.g?'lose':me.kos>bot.kos?'win':me.kos<bot.kos?'lose':'draw');return;}
+  duNextQ();
+}
 function duFx(type,x,y,txt,col){if(BT)BT.fx.push({type,x,y,txt,col,t0:BT.clock});}
-function duShoot(from,to,dmg,sup){const d=Math.max(.6,duDist(from,to));BT.shots.push({from,to,sx:from.px,sy:from.py,dmg,sup,k:0,sp:(sup?7:10)/d});from.face=to.x>=from.x?1:-1;duTone(sup?220:520,sup?.35:.09,sup?'sawtooth':'square',.05);if(sup)duFx('super',from.x,from.y);}
+function duShoot(from,to,dmg,sup){BT.shots.push({from,to,sx:from.px,sy:from.py,dmg,sup,k:0,sp:sup?3:5});from.face=to.x>=from.x?1:-1;duTone(sup?220:520,sup?.35:.09,sup?'sawtooth':'square',.05);}
 function duHit(to,dmg,from,sup){
-  const B=BT;if(to.dead>0)return;to.hp-=dmg;to.fl=.25;duFx('hit',to.x,to.y,'-'+dmg,sup?'#ff7ae6':'#fff');
-  if(from===B.me&&!sup)B.me.sup=Math.min(100,B.me.sup+20);
-  if(to.hp<=0){to.hp=0;to.dead=3;from.kos++;duFx('ko',to.x,to.y);duTone(90,.5,'sawtooth',.08);
-    // 쓰러지면 들고 있던 보석을 주변에 떨어뜨림
-    let n=to.g;to.g=0;const seen=new Set(),q=[[to.x,to.y]];seen.add(to.y*DU.W+to.x);
+  const B=BT;if(to.dead>0)return;to.hp-=dmg;to.fl=.3;duFx('hit',to.x,to.y,'-'+dmg,sup?'#ff7ae6':'#fff');
+  if(to.hp<=0){to.hp=0;to.dead=DT.RESP;from.kos++;duFx('ko',to.x,to.y);duTone(90,.5,'sawtooth',.08);
+    let n=to.g;to.g=0;const seen=new Set([to.y*DU.W+to.x]),q=[[to.x,to.y]];
     while(q.length&&n>0){const [x,y]=q.shift();if(duPass(x,y)&&!B.gems.some(g=>g.x===x&&g.y===y)){B.gems.push({x,y,t0:B.clock});n--;}
       DU_D8.forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy,k=ny*DU.W+nx;if(!seen.has(k)&&duPass(nx,ny)){seen.add(k);q.push([nx,ny]);}});}
   }
@@ -1699,57 +1747,32 @@ function duHit(to,dmg,from,sup){
 function duSpawnGem(){const B=BT;if(B.gems.length>=8)return;
   const c=DU_D8.map(([dx,dy])=>[DU_MINE.x+dx,DU_MINE.y+dy]).filter(([x,y])=>duPass(x,y)&&!B.gems.some(g=>g.x===x&&g.y===y)&&!duOcc(x,y));
   if(!c.length)return;const p=c[R(0,c.length-1)];B.gems.push({x:p[0],y:p[1],t0:B.clock});duFx('mine',DU_MINE.x,DU_MINE.y);}
-function duBotMove(){
-  const B=BT,bot=B.bot,me=B.me;let goal;
-  if(B.gems.length)goal=(x,y)=>B.gems.some(g=>g.x===x&&g.y===y);
-  else if(me.dead<=0&&me.g>0)goal=(x,y)=>Math.max(Math.abs(x-me.x),Math.abs(y-me.y))===2;
-  else{goal=(x,y)=>Math.max(Math.abs(x-DU_MINE.x),Math.abs(y-DU_MINE.y))===1;if(goal(bot.x,bot.y))return;}
-  const st=duBFS(bot,goal);
-  if(st&&duTry(bot,st[0],st[1]))return;
-  const op=DU_D8.filter(([dx,dy])=>duCan(bot,dx,dy));if(op.length){const o=op[R(0,op.length-1)];duTry(bot,o[0],o[1]);}
-}
-function duJoyDir(){const B=BT,k=B.keys;let vx=B.joy.dx,vy=B.joy.dy;
-  const kx=(k.ArrowRight||k.KeyD?1:0)-(k.ArrowLeft||k.KeyA?1:0),ky=(k.ArrowDown||k.KeyS?1:0)-(k.ArrowUp||k.KeyW?1:0);
-  if(kx||ky){vx=kx;vy=ky;}const m=Math.hypot(vx,vy);if(m<.35)return null;
-  return [Math.abs(vx)/m>.38?Math.sign(vx):0,Math.abs(vy)/m>.38?Math.sign(vy):0];}
+const JOY8={n:[0,-1],s:[0,1],w:[-1,0],e:[1,0],nw:[-1,-1],ne:[1,-1],sw:[-1,1],se:[1,1]};
+function duVec8(vx,vy){const m=Math.hypot(vx,vy);if(m<.3)return null;return [Math.abs(vx)/m>.38?Math.sign(vx):0,Math.abs(vy)/m>.38?Math.sign(vy):0];}
 function duJoyBind(){
-  const el=$('#duJoy');if(!el)return;const kn=el.querySelector('i');let id=null;
-  const upd=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R0=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy);if(m>R0){dx=dx/m*R0;dy=dy/m*R0;}
-    kn.style.transform='translate('+dx+'px,'+dy+'px)';if(BT)BT.joy={dx:dx/R0,dy:dy/R0};};
-  el.onpointerdown=e=>{id=e.pointerId;try{el.setPointerCapture(id);}catch(x){}upd(e);if(BT)BT.stepT=0;e.preventDefault();};
+  const el=$('#duJoy');if(!el)return;const kn=el.querySelector('i');let id=null,v=null;
+  const upd=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R0=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy);if(m>R0){dx=dx/m*R0;dy=dy/m*R0;}kn.style.transform='translate('+dx+'px,'+dy+'px)';v=duVec8(dx/R0,dy/R0);};
+  el.onpointerdown=e=>{if(!BT||BT.phase!=='move'){const j=el;j.classList.remove('bump');void j.offsetWidth;j.classList.add('bump');setTimeout(()=>j.classList.remove('bump'),320);return;}id=e.pointerId;try{el.setPointerCapture(id);}catch(x){}upd(e);e.preventDefault();};
   el.onpointermove=e=>{if(e.pointerId===id)upd(e);};
-  el.onpointerup=el.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;kn.style.transform='';if(BT)BT.joy={dx:0,dy:0};};
+  el.onpointerup=el.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;kn.style.transform='';if(v&&e.type==='pointerup')duMove(v[0],v[1]);v=null;};
 }
 function duSize(){const B=BT,cv=$('#duC'),box=$('#duCv');if(!B||!cv||!box)return;
   const w=box.clientWidth,h=box.clientHeight,T=Math.max(16,Math.floor(Math.min(w/(DU.W+.7),h/(DU.H+.7))));B.T=T;
   const cw=Math.round(T*(DU.W+.7)),ch=Math.round(T*(DU.H+.7)),dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=cw*dpr;cv.height=ch*dpr;cv.style.width=cw+'px';cv.style.height=ch+'px';B.ox=T*.35;B.oy=T*.35;B.dpr=dpr;}
 window.addEventListener('resize',()=>{if(BT&&BT.run){if(BT.mode==='solo')duSize();else ddSize();}});
-function duLoop(now){const B=BT;if(!B||!B.run||B.mode!=='solo')return;const dt=Math.min(.05,(now-B.last)/1000);B.last=now;if(!B.pause&&!$('#mdl'))duTick(dt);duDraw();B.raf=requestAnimationFrame(duLoop);}
-function duTick(dt){
-  const B=BT,me=B.me,bot=B.bot;B.clock+=dt;B.t=Math.max(0,B.t-dt);
-  [me,bot].forEach(u=>{if(u.dead>0){u.dead-=dt;if(u.dead<=0){const s=duSpawn(u.team);if(duOcc(s[0],s[1],u)){const st=duBFS({x:s[0],y:s[1]},(x,y)=>!duOcc(x,y,u));if(st){s[0]+=st[0];s[1]+=st[1];}}u.x=u.px=s[0];u.y=u.py=s[1];u.hp=DU.HP;u.dead=0;}}
-    const a=Math.min(1,dt*14);u.px+=(u.x-u.px)*a;u.py+=(u.y-u.py)*a;if(u.fl>0)u.fl-=dt;});
-  B.stepT-=dt;const jd=duJoyDir();if(jd&&me.dead<=0&&B.stepT<=0&&duTry(me,jd[0],jd[1]))B.stepT=.2;
-  B.botT-=dt;if(B.botT<=0){B.botT=.8;if(bot.dead<=0)duBotMove();}
-  B.botShotT-=dt;if(B.botShotT<=0&&bot.dead<=0&&me.dead<=0&&duDist(bot,me)<=DU.RANGE){B.botShotT=3.5;duShoot(bot,me,DU.BOTSHOT,false);}
-  B.fireT-=dt;if(B.fireT<=0&&me.dead<=0&&bot.dead<=0){const d=duDist(me,bot);if(me.sup>=100&&d<=DU.RANGE+1.5){me.sup=0;B.fireT=.7;duShoot(me,bot,DU.SUPER,true);}else if(me.ammo>0&&d<=DU.RANGE){me.ammo--;B.fireT=.5;duShoot(me,bot,DU.SHOT,false);}}
-  B.shots=B.shots.filter(s=>{s.k+=dt*s.sp;if(s.k>=1){duHit(s.to,s.dmg,s.from,s.sup);return false;}return true;});
-  B.gemT-=dt;if(B.gemT<=0){B.gemT=DU.GEMT;duSpawnGem();}
-  [me,bot].forEach(u=>{if(u.dead>0)return;const i=B.gems.findIndex(g=>g.x===u.x&&g.y===u.y);if(i>=0){B.gems.splice(i,1);u.g++;duFx('pick',u.x,u.y);if(u===me)duDing();}});
-  B.fx=B.fx.filter(f=>B.clock-f.t0<1.2);
-  // 보석 카운트다운: 초 단위, 남은 게임 시간보다 길지 않게
-  const lead=me.g>=DU.WIN&&me.g>bot.g?'B':bot.g>=DU.WIN&&bot.g>me.g?'R':null;
-  if(lead){if(B.lead!==lead){B.lead=lead;B.cd=Math.min(DU.CD,B.t);}B.cd=Math.max(0,B.cd-dt);if(B.cd<=0){duEnd(lead==='B'?'win':'lose');return;}}else{B.lead=null;B.cd=null;}
-  if(B.t<=0){duEnd(me.g>bot.g?'win':me.g<bot.g?'lose':me.kos>bot.kos?'win':me.kos<bot.kos?'lose':'draw');return;}
-  duHud();
-}
-function duHud(){const B=BT;if(!B||B.mode!=='solo')return;const s=Math.ceil(B.t),cd=B.cd!=null?Math.ceil(B.cd):null;
+// 그리기 전용 루프(애니메이션만, 게임 진행은 턴으로만)
+function duLoop(now){const B=BT;if(!B||B.mode!=='solo')return;const dt=Math.min(.05,(now-B.last)/1000);B.last=now;B.clock+=dt;
+  [B.me,B.bot].forEach(u=>{const a=Math.min(1,dt*12);u.px+=(u.x-u.px)*a;u.py+=(u.y-u.py)*a;if(u.fl>0)u.fl-=dt;});
+  B.shots=B.shots.filter(s=>(s.k+=dt*s.sp)<1);B.fx=B.fx.filter(f=>B.clock-f.t0<1.2);
+  duDraw();if(B.run)B.raf=requestAnimationFrame(duLoop);}
+function duHud(){const B=BT;if(!B||B.mode!=='solo')return;
   const set=(id,v)=>{const e=$('#'+id);if(e&&e.textContent!==String(v))e.textContent=v;};
-  set('duGB',B.me.g);set('duGR',B.bot.g);set('duT',Math.floor(s/60)+':'+pad(s%60));set('duCdT',cd!=null?(B.lead==='B'?'우리 ':'적 ')+'카운트다운 '+cd+'초':'');
-  const sp=$('#duSup');if(sp){sp.style.setProperty('--p',B.me.sup);sp.classList.toggle('full',B.me.sup>=100);}
-  const o=$('#duO');if(o)o.classList.toggle('lk',B.clock<B.lockT);
-  const tm=document.querySelector('.du-tm');if(tm)tm.classList.toggle('cd',cd!=null);}
+  set('duGB',B.me.g);set('duGR',B.bot.g);set('duT','남은 문제 '+B.left);set('duCdT',B.hold!=null?(B.lead==='B'?'우리 ':'적 ')+'보석 지키기 '+B.hold+'턴':'보석 '+DU.WIN+'개 모으고 '+DT.HOLD+'턴 지키기');
+  const sp=$('#duSup');if(sp){sp.style.setProperty('--p',B.sup?100:Math.round(B.combo/3*100));sp.classList.toggle('full',B.sup);sp.classList.toggle('use',B.sup&&B.phase==='move'&&duNearBot(2));}
+  const j=$('#duJoy');if(j){j.classList.toggle('off',B.phase!=='move');j.classList.toggle('on',B.phase==='move');}
+  const o=$('#duO');if(o)o.classList.toggle('lk',B.phase!=='q');
+  const tm=document.querySelector('.du-tm');if(tm)tm.classList.toggle('cd',B.hold!=null);}
 function duEnd(why){
   const B=BT;if(!B||!B.run)return;B.run=false;cancelAnimationFrame(B.raf);closeModal();duDraw();
   const tr={win:8,draw:4,lose:2,quit:0}[why]||0;btReward(tr,why==='win');
@@ -1779,10 +1802,15 @@ function arFloor(c,ox,oy,W,H,T,blueRows,redRows){
 function arBorder(c,ox,oy,W,H,T){const b=T*.35;c.fillStyle='#2b1d52';c.fillRect(ox-b,oy-b,W*T+2*b,b);c.fillRect(ox-b,oy+H*T,W*T+2*b,b);c.fillRect(ox-b,oy,b,H*T);c.fillRect(ox+W*T,oy,b,H*T);
   c.fillStyle='#4b3a86';for(let x=0;x<W*2+1;x++){c.fillRect(ox-b+x*T*.5+1,oy-b+1,T*.5-2,b*.55);c.fillRect(ox-b+x*T*.5+1,oy+H*T+1,T*.5-2,b*.55);}
   for(let y=0;y<H*2;y++){c.fillRect(ox-b+1,oy+y*T*.5+1,b-2,T*.5-2);c.fillRect(ox+W*T+1,oy+y*T*.5+1,b-2,T*.5-2);}}
+const AR_IMG={};
+function arImg(i){const c=CHARS[i]||CHARS[0],u=c.img||c[3];if(!u)return null;let m=AR_IMG[u];if(!m){m=AR_IMG[u]=new Image();m.onerror=()=>{m.bad=1;};m.src=u;}return m.complete&&!m.bad&&m.naturalWidth?m:null;}
 function arUnit(c,x,y,T,u,col,t){
   const r=T*.38;c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+r*.85,r*.9,r*.3,0,0,7);c.fill();
-  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=Math.max(2,T*.07);c.strokeStyle='#fff';c.stroke();c.lineWidth=Math.max(1,T*.03);c.strokeStyle='#120a2a';c.beginPath();c.arc(x,y,r+T*.04,0,7);c.stroke();
-  c.font=Math.round(T*.5)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText((CHARS[u.ci]||CHARS[0])[0],x,y+T*.02);
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  const im=arImg(u.ci);
+  if(im){c.save();c.beginPath();c.arc(x,y,r*.9,0,7);c.clip();const s=r*1.9,k=im.naturalWidth/im.naturalHeight;let w=s,h=s;if(k>1)h=s/k;else w=s*k;c.drawImage(im,x-w/2,y-h/2,w,h);c.restore();}
+  else{c.font=Math.round(T*.5)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText((CHARS[u.ci]||CHARS[0])[0],x,y+T*.02);}
+  c.lineWidth=Math.max(2,T*.07);c.strokeStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.lineWidth=Math.max(1,T*.03);c.strokeStyle='#fff';c.beginPath();c.arc(x,y,r+T*.04,0,7);c.stroke();
   if(u.fl>0){c.fillStyle='rgba(255,255,255,'+(u.fl*2.4)+')';c.beginPath();c.arc(x,y,r,0,7);c.fill();}}
 function arBar(c,x,y,w,h,f,col,txt){c.fillStyle='#160b30';c.fillRect(x-1.5,y-1.5,w+3,h+3);c.fillStyle='#3a2b5c';c.fillRect(x,y,w,h);c.fillStyle=col;c.fillRect(x,y,w*Math.max(0,f),h);
   if(txt){c.font='900 '+Math.round(h*.95)+'px "Lilita One","Black Han Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=3;c.strokeStyle='#160b30';c.strokeText(txt,x+w/2,y+h/2+.5);c.fillStyle='#fff';c.fillText(txt,x+w/2,y+h/2+.5);}}
@@ -1802,14 +1830,15 @@ function duDraw(){
   const P=(x,y)=>[ox+x*T+T/2,oy+y*T+T/2];
   ['R','B'].forEach(tm=>{const s=duSpawn(tm),p=P(s[0],s[1]);c.strokeStyle=tm==='B'?'rgba(40,110,255,.7)':'rgba(255,60,60,.7)';c.lineWidth=T*.07;c.setLineDash([T*.12,T*.1]);c.beginPath();c.arc(p[0],p[1],T*.38,0,7);c.stroke();c.setLineDash([]);});
   for(let y=0;y<DU.H;y++)for(let x=0;x<DU.W;x++){const ch=DU_MAP[y][x],X=ox+x*T,Y=oy+y*T;if(ch==='#')arBlock(c,X+1,Y+1,T-2,T-2,'#3c2b6e','#6a55b0','#1b1038');else if(ch==='c')arCrate(c,X,Y,T);else if(ch==='M')arMine(c,X,Y,T,t);}
-  if(B.cd!=null){const cx=ox+DU.W*T/2,cy=oy+DU.H*T/2,sz=T*1.8*(1+.08*Math.sin(t*8));c.save();c.globalAlpha=.8;arText(c,String(Math.ceil(B.cd)),cx,cy-T*1.5,sz,B.lead==='B'?'#6fb0ff':'#ff6b6b');arText(c,'보석 카운트다운',cx,cy-T*2.6,T*.36,'#fff');c.restore();}
+  if(B.hold!=null){const cx=ox+DU.W*T/2,cy=oy+DU.H*T/2,sz=T*1.6;c.save();c.globalAlpha=.8;arText(c,String(B.hold),cx,cy-T*1.5,sz,B.lead==='B'?'#6fb0ff':'#ff6b6b');arText(c,'턴 지키면 '+(B.lead==='B'?'승리':'패배'),cx,cy-T*2.5,T*.34,'#fff');c.restore();}
+  if(B.phase==='move'&&B.me.dead<=0){const me=B.me,a=.45+.25*Math.sin(t*6);DU_D8.forEach(([dx,dy])=>{const x=me.x+dx,y=me.y+dy,X=ox+x*T,Y=oy+y*T;if(B.bot.dead<=0&&B.bot.x===x&&B.bot.y===y){c.strokeStyle='rgba(255,70,70,'+(a+.3)+')';c.lineWidth=T*.08;c.strokeRect(X+T*.08,Y+T*.08,T*.84,T*.84);}else if(duCan(me,dx,dy)){c.fillStyle='rgba(255,230,80,'+(a*.45)+')';c.fillRect(X+T*.1,Y+T*.1,T*.8,T*.8);c.strokeStyle='rgba(255,230,80,'+a+')';c.lineWidth=2;c.strokeRect(X+T*.1,Y+T*.1,T*.8,T*.8);}});}
   B.gems.forEach((g,i)=>{const p=P(g.x,g.y);arGem(c,p[0],p[1],T*.32,t,g.x*1.7+g.y);});
   const me=B.me,bot=B.bot;
   [bot,me].forEach(u=>{if(u.dead>0){const s=duSpawn(u.team),p=P(s[0],s[1]);arText(c,Math.ceil(u.dead)+'',p[0],p[1],T*.45,u.team==='B'?'#8fc2ff':'#ff9a9a');return;}
     const p=P(u.px,u.py);arUnit(c,p[0],p[1],T,u,u.team==='B'?'#2f7bff':'#ff3d3d',t);});
   for(let y=0;y<DU.H;y++)for(let x=0;x<DU.W;x++)if(DU_MAP[y][x]==='b')arBush(c,ox+x*T,oy+y*T,T,t);
   [bot,me].forEach(u=>{if(u.dead>0)return;const p=P(u.px,u.py),w=T*.9;arBar(c,p[0]-w/2,p[1]-T*.66,w,Math.max(6,T*.15),u.hp/DU.HP,u.team==='B'?'#4cff7a':'#ff5a5a',String(Math.ceil(u.hp)));
-    if(u===me){for(let k=0;k<3;k++){c.fillStyle='#160b30';c.fillRect(p[0]-w/2+k*w/3,p[1]+T*.5,w/3-2,Math.max(4,T*.09));c.fillStyle=k<me.ammo?'#ff9d1e':'#4a3a2a';c.fillRect(p[0]-w/2+k*w/3+1,p[1]+T*.5+1,w/3-4,Math.max(2,T*.09-2));}}
+    if(u===me&&B.sup){c.strokeStyle='rgba(255,122,230,'+(.6+.4*Math.sin(t*8))+')';c.lineWidth=T*.06;c.beginPath();c.arc(p[0],p[1],T*.5,0,7);c.stroke();}
     if(u.g>0){arGem(c,p[0]+T*.38,p[1]-T*.92,T*.17,t,0);arText(c,String(u.g),p[0]+T*.62,p[1]-T*.9,T*.26,'#f3c4ff');}});
   B.shots.forEach(s=>{const a=P(s.sx,s.sy),b=P(s.to.px,s.to.py),k=Math.min(1,s.k),x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k-Math.sin(k*Math.PI)*T*(s.sup?.6:.15);
     c.fillStyle=s.sup?'rgba(255,122,230,.35)':'rgba(255,200,60,.35)';c.beginPath();c.arc(x,y,T*(s.sup?.34:.2),0,7);c.fill();c.fillStyle=s.sup?'#ff7ae6':s.from===me?'#ffd23f':'#ff6b4a';c.beginPath();c.arc(x,y,T*(s.sup?.2:.11),0,7);c.fill();c.strokeStyle='#2a0a10';c.lineWidth=1.5;c.stroke();});
@@ -1867,11 +1896,11 @@ function ddEnd(winner){
 }
 document.addEventListener('keydown',e=>{
   if(VIEW!=='battle'||!BT||!BT.run||$('#mdl'))return;
-  if(BT.mode==='solo'){if(/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/.test(e.code)){BT.keys[e.code]=1;BT.stepT=Math.min(BT.stepT,0);e.preventDefault();return;}
-    if(e.repeat)return;const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||'');if(m){e.preventDefault();duAns(+m[1]-1);}}
+  if(BT.mode==='solo'){const dk=({ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0],KeyQ:[-1,-1],KeyE:[1,-1],KeyZ:[-1,1],KeyC:[1,1]})[e.code];
+    if(dk){e.preventDefault();if(!e.repeat)duMove(dk[0],dk[1]);return;}
+    if(e.repeat)return;if(e.code==='Space'||e.code==='KeyX'){e.preventDefault();duSuper();return;}const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||'');if(m){e.preventDefault();duAns(+m[1]-1);}}
   else{if(e.repeat)return;const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||''),n=/^(?:Digit|Numpad)([7-90])$/.exec(e.code||'');if(m){e.preventDefault();ddAns('b',+m[1]-1);}else if(n){e.preventDefault();ddAns('t',({7:0,8:1,9:2,0:3})[n[1]]);}}
 },true);
-document.addEventListener('keyup',e=>{if(BT&&BT.keys)delete BT.keys[e.code];},true);
 
 // ================= 캐릭터 그림 (img 있으면 그림, 없거나 깨지면 이모지) =================
 function chFace(i,cls){const c=CHARS[i]||CHARS[0],u=c.img||c[3];if(!u)return c[0];
