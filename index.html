@@ -622,6 +622,9 @@ body.hasuse .top .ttl{padding-right:84px}
 
 .bl-card.md{padding:14px 14px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.bl-card.md .bl-t{font-size:19px;white-space:nowrap}.bl-card.md .btgo{width:100%;margin-top:4px}
 .hstamp{right:-4px;top:-10px;width:56px;height:56px;background:#fff;font-size:12px}
+
+.rpg{margin-top:12px;border-top:1px solid var(--line,#e5e7f0)}.rpg-r{display:grid;grid-template-columns:minmax(0,1fr) 64px 46px 38px;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line,#e5e7f0);font-size:13.5px;white-space:nowrap}.rpg-r .pbar{min-width:0}.rpg-n{overflow:hidden;text-overflow:ellipsis;font-weight:700}.rpg-c{text-align:right;font-variant-numeric:tabular-nums;color:#555}.rpg-p{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}.rpg-h{font-size:11.5px;color:#888;font-weight:700;padding:6px 2px}.rpg-h span:nth-child(3),.rpg-h span:nth-child(4){text-align:right}
+.drawer{transition:transform .2s ease;will-change:transform;animation:drIn .2s ease}@keyframes drIn{from{transform:translateX(-100%)}}.dim{transition:opacity .2s;animation:dimIn .2s}@keyframes dimIn{from{opacity:0}}.dim.out{opacity:0}.dim.out .drawer{transform:translateX(-100%)}.dim{touch-action:pan-y}
 </style></head><body>
 <div id="splash" class="splash"><div class="sp-ic">⚡</div><div class="s2" id="spMsg">예준아~<br>오늘도 수학 한 걸음!</div><div class="sp-app">예준 연산</div></div>
 <script>(function(){var P=["오늘도 수학 한 걸음!","오늘도 힘차게 출발!","천천히, 정확하게!","오늘도 연산 챔피언!","한 문제씩 쑥쑥!","너라면 할 수 있어!","오늘도 반짝반짝 빛나자!"],d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),e=document.getElementById("spMsg");if(e)e.innerHTML="예준아~<br>"+P[n%P.length];})();</script>
@@ -1019,13 +1022,28 @@ function modal(h,cls=''){closeModal();const m=document.createElement('div');m.cl
 function closeModal(){const m=$('#mdl');if(m)m.remove();}
 function drawer(){
   const g=GRADES[gradeOf(S.tro||0)];
-  const m=document.createElement('div');m.className='dim';m.id='dim';m.onclick=e=>{if(e.target===m)m.remove();};
+  const m=document.createElement('div');m.className='dim';m.id='dim';drBind(m);
   m.innerHTML=`<div class="dwrap"><div class="drawer"><div class="dh"><div class="dhf">${chFace(lvOf(),'')}</div><div class="nm">${KID}</div><div style="font-size:14px;margin-top:4px">${g[0]} · ${S.pts.toLocaleString()}P</div></div><div class="dl">
   <button onclick="nav('home')">📒 연산학습</button><button onclick="nav('cur')">🗂️ 커리큘럼</button><button onclick="nav('stat')">📅 연산통계</button><button onclick="nav('my')">🏅 내 정보 · 등급</button><button onclick="nav('col')">🦸 캐릭터 모음</button><button onclick="nav('battle')">💎 브롤연산 (🔑 ${S.keys||0})</button><button onclick="nav('about')">💡 조안호 연산이란?</button><button onclick="nav('report')">📊 월간 학습 보고서</button><button onclick="nav('parent')">🔒 부모님 설정</button></div></div></div>`;
   document.body.appendChild(m);
 }
-function nav(v){const d=$('#dim');if(d)d.remove();go(v);}
-function go(v){if(v!=='battle'&&BT&&BT.run){stopBt();BT=null;}VIEW=v;stopTimer();({home,cur:curView,stat:statView,my:myView,about:aboutView,report:reportView,parent:parentView,missed:missedView,col:colView,battle:btLobby,prog:progView})[v]();}
+function nav(v){closeDrawer(true);go(v);}
+// 메뉴 닫기: 메뉴 바깥 탭, 왼쪽으로 스와이프(40px 이상), 뒤로가기
+function closeDrawer(now){const d=$('#dim');if(!d)return;if(now){d.remove();return;}if(d.classList.contains('out'))return;d.classList.add('out');const dr=d.querySelector('.drawer');if(dr)dr.style.transform='';setTimeout(()=>d.remove(),210);}
+function drBind(m){
+  m.onclick=e=>{if(!e.target.closest('.drawer'))closeDrawer();};
+  let sx=null,sy=0,dx=0,lock=0;const dr=()=>m.querySelector('.drawer');
+  m.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;lock=0;},{passive:true});
+  m.addEventListener('touchmove',e=>{if(sx==null)return;const t=e.touches[0],ddx=t.clientX-sx,ddy=t.clientY-sy;if(!lock){if(Math.abs(ddx)<8&&Math.abs(ddy)<8)return;lock=Math.abs(ddx)>Math.abs(ddy)?1:2;}if(lock!==1)return;dx=Math.min(0,ddx);const d=dr();if(d){d.style.transition='none';d.style.transform='translateX('+dx+'px)';}if(e.cancelable)e.preventDefault();},{passive:false});
+  const end=()=>{if(sx==null)return;const d=dr();if(d){d.style.transition='';}if(lock===1&&dx<=-40)closeDrawer();else if(d)d.style.transform='';sx=null;};
+  m.addEventListener('touchend',end);m.addEventListener('touchcancel',end);
+}
+// 화면 왼쪽 끝(24px 안)에서 오른쪽으로 40px 이상 스와이프하면 메뉴 열기
+(function(){let ex=null,ey=0;
+  document.addEventListener('touchstart',e=>{const t=e.touches[0];ex=(t.clientX<=24&&!$('#dim')&&!$('#mdl')&&VIEW!=='battle'&&!(typeof CUR!=='undefined'&&CUR)&&document.querySelector('.top .ib')&&document.querySelector('.top .ib').textContent==='☰')?t.clientX:null;ey=t.clientY;},{passive:true});
+  document.addEventListener('touchmove',e=>{if(ex==null)return;const t=e.touches[0];if(Math.abs(t.clientY-ey)>Math.abs(t.clientX-ex)+10){ex=null;return;}if(t.clientX-ex>=40){ex=null;drawer();}},{passive:true});
+  document.addEventListener('touchend',()=>{ex=null;},{passive:true});})();
+function go(v){closeDrawer(true);if(v!=='battle'&&BT&&BT.run){stopBt();BT=null;}VIEW=v;stopTimer();({home,cur:curView,stat:statView,my:myView,about:aboutView,report:reportView,parent:parentView,missed:missedView,col:colView,battle:btLobby,prog:progView})[v]();}
 function stk(n){let s='';for(let i=0;i<6;i++)s+=i<n?'<b>●</b>':'●';return `<span class="stk">${s}</span>`;}
 
 // ---------- 홈 (조안호 연산학습) ----------
@@ -1385,7 +1403,7 @@ function reportView(){
   const ss=secStats(),dn=ORDER.filter(id=>S.it[id]&&S.it[id].st>=2).length,ingN=ss.reduce((a,s)=>a+s.ing,0),rest=ORDER.length-dn-ingN;
   const full30=ORDER.filter(id=>S.it[id]&&S.it[id].st>=2&&S.it[id].pd>=from).length;
   h+=`<div class="rs2"><h3>학습 진행률</h3><div class="rpnote">진행률 = 완전통과 항목 + 공부 중인 항목은 연속 통과(6일 기준)만큼 부분 점수라서 하루만 해도 조금씩 올라요. 보고서는 이번 달 얼마나 했는지, 진도(학습 기록·부모님 설정)는 전체 커리큘럼에서 지금 어디까지 왔는지 보여줘요.</div><div class="flexr">${donut([[dn,'#2A49B8'],[ingN,'#3BA4F6'],[rest,'#F0384E']])}<div class="lgd"><div><i style="background:#2A49B8"></i>완전통과 ${dn}항목</div><div><i style="background:#3BA4F6"></i>학습 중 ${ingN}항목</div><div><i style="background:#F0384E"></i>남은 항목 ${rest}항목</div><div style="margin-top:8px">진행률 <b style="color:#FF7A2F;font-size:20px">${r1(progP)}%</b> · 최근 30일 완전통과 <b>${full30}</b>항목</div></div></div>
-  <table class="t" style="margin-top:12px"><tr><th>대단원</th><th>완전통과 / 대상</th><th>진행률</th></tr>${ss.map(s=>`<tr><td class="l">${s.sec}</td><td>${s.done} / ${s.tot}</td><td><div class="flexr" style="gap:6px;flex-wrap:nowrap"><div class="pbar" style="flex:1"><i style="width:${secP(s.sec)}%"></i></div><span style="font-size:12px;min-width:34px">${Math.round(secP(s.sec))}%</span></div></td></tr>`).join('')}</table></div>`;
+  <div class="rpg"><div class="rpg-r rpg-h"><span>대단원</span><span>진행</span><span>완전통과</span><span>%</span></div>${ss.map(s=>`<div class="rpg-r"><span class="rpg-n">${s.sec}</span><div class="pbar"><i style="width:${secP(s.sec)}%"></i></div><span class="rpg-c">${s.done}/${s.tot}</span><b class="rpg-p">${Math.round(secP(s.sec))}%</b></div>`).join('')}</div></div>`;
   // 풀이 시간 변화
   const tried=ORDER.filter(id=>S.it[id]&&S.it[id].ft&&S.it[id].lt);
   h+=`<div class="rs2"><h3>항목별 풀이 시간 <small style="font-weight:500;color:#888">맨 처음 → 지금</small></h3>`;
@@ -1999,7 +2017,7 @@ function resBanner(kind,ev,c){
 // ================= 메뉴 · 나의 레벨 · 학습 기록(진도 격자) =================
 function drawer(){
   const p=lvProg(),c=CHARS[p.i];
-  const m=document.createElement('div');m.className='dim';m.id='dim';m.onclick=e=>{if(e.target===m)m.remove();};
+  const m=document.createElement('div');m.className='dim';m.id='dim';drBind(m);
   m.innerHTML=`<div class="dwrap"><div class="drawer"><div class="dh"><div class="dhf">${chFace(p.i,'')}</div><div class="nm">${KID}</div><div style="font-size:14px;margin-top:4px">Lv.${p.i+1} ${esc(c[1])} · 🏆 ${(S.tro||0).toLocaleString()}</div></div><div class="dl">
   <div class="dsec">오늘의 연산</div>
   <button onclick="nav('home')">📒 연산학습</button><button onclick="nav('battle')">💎 브롤연산 <small>🔑 ${S.keys||0}</small></button><button onclick="nav('my')">🏅 나의 레벨</button><button onclick="nav('prog')">📅 학습 기록</button>
