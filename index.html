@@ -218,6 +218,60 @@ table.t td.l{text-align:left}
 .frin.qf .in.qi{min-width:1.7em;height:1.3em;font-size:1em}
 .qa .qs .in.qi{font-size:1.15em}
 
+
+.lvrow{display:flex;align-items:center;gap:10px;margin:2px 14px 10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#fff8d6,#ffe9c7);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.lva{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:grid;place-items:center;font-size:32px;background:#fff;border:3px solid var(--rc);box-shadow:0 3px 0 var(--rc);cursor:pointer}
+.lvm{flex:1;min-width:0;cursor:pointer}.lvn{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvn b{color:#c2410c}
+.lvb{height:10px;border-radius:99px;background:#f1dfb8;overflow:hidden;margin-top:4px}.lvb i{display:block;height:100%;background:linear-gradient(90deg,#ffb13b,#ff7a2f);border-radius:99px}
+.lvs{font-size:11.5px;color:#8a6a3a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvk{flex:0 0 auto;border:0;border-radius:14px;background:#2a49b8;color:#fff;font-weight:900;font-size:16px;padding:6px 10px;box-shadow:0 3px 0 #1b2f7a;cursor:pointer;line-height:1.15}.lvk small{display:block;font-size:10.5px;font-weight:700;opacity:.9}
+.rtag{color:#fff;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:99px;vertical-align:middle}
+.colg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:6px 14px 24px}
+.chc{border-radius:14px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--rc) 18%,#fff));border:2.5px solid var(--rc);text-align:center;padding:8px 4px 7px;box-shadow:0 3px 0 var(--rc)}
+.chc .che{font-size:38px;line-height:1.15}.chc .chn{font-size:12.5px;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chc .chl{font-size:10.5px;color:#777;margin-top:2px}
+.chc.lk{background:#f1f1f4;border-color:#d5d5dc;box-shadow:0 3px 0 #d5d5dc}.chc.lk .che{filter:brightness(0);opacity:.22}.chc.lk .chn{color:#aaa}
+.chc.big{padding:14px 10px 12px;min-width:150px}.chc.big .che{font-size:72px}.chc.big .chn{font-size:18px}.chc.big .chl{font-size:13px}
+.colhd{display:flex;gap:14px;align-items:center;padding:14px}.colin{flex:1}
+.colhow{margin:0 14px 6px;padding:8px 10px;border-radius:10px;background:#fff8e1;font-size:12px;color:#7a5a00;line-height:1.5}
+.lvup{text-align:center}.lvup .chc.big{display:inline-block;margin:10px auto 4px}.lvt{font-size:26px;font-weight:900;color:#ff7a2f}.lvs2{font-size:15px;color:#555}
+.cfw{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}.cfw span{position:absolute;top:-40px;animation:cff 2.2s ease-in forwards}
+@keyframes cff{to{transform:translateY(110vh) rotate(540deg)}}
+.bthd{padding:14px}.btmsg{background:#fff3cd;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.btk{font-size:20px;font-weight:900}.btk span{font-size:14px;color:#888;font-weight:700}.bttip{font-size:13px;color:#666;line-height:1.6;margin:6px 0 10px}
+.btgo{width:100%;font-size:19px;padding:14px}.btpick{border-radius:16px;cursor:pointer}.btpick.on{outline:3px solid #2a49b8;outline-offset:2px}
+.bt{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.bthud{display:flex;justify-content:space-between;font-weight:900;font-size:18px}
+.btlane{position:relative;height:96px;border-radius:16px;background:linear-gradient(#bfe6ff 0 55%,#9fd36e 55%);overflow:hidden}
+.btgoal{position:absolute;right:6px;bottom:14px;font-size:30px}
+.btme,.btfoe{position:absolute;bottom:12px;font-size:40px;transform:translateX(-50%);transition:left .18s linear}
+.btfoe{font-size:36px;transition:none}.btfoe.stun{filter:grayscale(1) brightness(1.3);animation:bshk .3s infinite}
+@keyframes bshk{50%{transform:translateX(-50%) rotate(12deg)}}
+.btfl{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-weight:900;font-size:18px;color:#c2410c;animation:bfl .9s ease-out forwards;white-space:nowrap}
+@keyframes bfl{to{top:-20px;opacity:0}}
+.btsup{height:10px;border-radius:99px;background:#e6e6ee;overflow:hidden}.btsup i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a24dff,#ff4fd8);transition:width .2s}
+.btq{min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:800;background:#fff;border-radius:16px;border:2px solid #eee;padding:8px;word-break:keep-all}
+.btq .bq{display:inline-block;min-width:40px;border:2px dashed #aaa;border-radius:8px;color:#aaa}
+.btopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btopts button{position:relative;min-height:66px;border-radius:14px;border:2px solid #e3e3e3;background:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.btopts button i{position:absolute;left:8px;top:4px;font-size:12px;color:#aaa;font-style:normal}
+.btopts button.good{border-color:var(--green);background:#effaf3}.btopts button.bad{border-color:var(--red);background:#fff0f2}
+.btkey{text-align:center;font-size:12px;color:#aaa}
+.use-b{position:fixed;right:10px;bottom:10px;z-index:90;background:#fff;border:2px solid #ffb13b;color:#c2410c;font-weight:900;font-size:13px;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none}
+.use-b.low{background:#fff0f2;border-color:#f0384e;color:#f0384e}
+.use-lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background:linear-gradient(#fff7d1,#ffe0b8)}
+.use-lock h2{font-size:28px;margin:8px 0}.use-lock p{font-size:16px;line-height:1.7;color:#444}.use-sum{background:#fff;border-radius:14px;padding:10px 14px;font-size:15px;margin-top:8px}.use-tip{color:#8a6a3a!important;font-size:14px!important}
+.cmpq{display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;flex-wrap:nowrap;font-size:inherit;max-width:100%}
+.cmpq .oc{display:inline-block}
+
+.greet .chest{position:relative;width:150px;height:118px;margin:18px auto 6px}
+.greet .chest .bd{position:absolute;left:0;right:0;bottom:0;height:72px;border-radius:12px;background:linear-gradient(var(--bc),color-mix(in srgb,var(--bc) 70%,#000));border:4px solid color-mix(in srgb,var(--bc) 60%,#000);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.greet .chest .bd span{font-size:30px;background:#fff;border-radius:10px;padding:0 6px;line-height:1.3}
+.greet .chest .lid{position:absolute;left:-4px;right:-4px;top:12px;height:38px;border-radius:14px 14px 6px 6px;background:var(--bc);border:4px solid color-mix(in srgb,var(--bc) 60%,#000);transform-origin:left bottom;animation:lidop 1s .3s ease-out forwards;z-index:2}
+.greet .chest .pop{position:absolute;left:50%;top:30px;transform:translate(-50%,0) scale(.3);font-size:56px;opacity:0;animation:chpop .7s .9s cubic-bezier(.3,1.6,.5,1) forwards;z-index:1}
+@keyframes lidop{to{transform:rotate(-28deg) translateY(-8px)}}
+@keyframes chpop{to{transform:translate(-50%,-46px) scale(1);opacity:1}}
+.greet .bxn{font-weight:900;font-size:18px;margin-top:4px}
+.greet .gfr{font-size:14px;color:#666;margin-top:6px}
 </style></head><body>
 <div id="splash" class="splash"><div class="light"><i></i><i class="y"></i><i></i></div><div class="s1">현재 나는 <b style="color:#E8A800">노란 신호등!</b></div><div class="s2">수학으로<br>탁월해져라!</div><div class="s3">Move to greatness with math</div><div style="margin-top:18px;font-weight:900;font-size:20px">⭐ 예준연산 <span style="background:#FFE01B;padding:1px 6px;font-size:12px;vertical-align:middle">SPECIALTY</span></div></div>
 <div id="app"></div>
@@ -511,7 +565,9 @@ const APP='예준 연산', KID='예준';
 const LOGO='<svg viewBox="0 0 512 512"><defs><linearGradient id="cyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#cyg)"/><g transform="translate(64,64)"><rect width="176" height="176" rx="40" fill="#fff"/><g transform="translate(88,88)" fill="#F0453A"><rect x="-54" y="-15" width="108" height="30" rx="15"/><rect x="-15" y="-54" width="30" height="108" rx="15"/></g></g><g transform="translate(272,64)"><rect width="176" height="176" rx="40" fill="#fff"/><g transform="translate(88,88)" fill="#2F80ED"><rect x="-54" y="-15" width="108" height="30" rx="15"/></g></g><g transform="translate(64,272)"><rect width="176" height="176" rx="40" fill="#fff"/><g transform="translate(88,88)" fill="#20A464"><g transform="rotate(45)"><rect x="-54" y="-15" width="108" height="30" rx="15"/><rect x="-15" y="-54" width="30" height="108" rx="15"/></g></g></g><g transform="translate(272,272)"><rect width="176" height="176" rx="40" fill="#fff"/><g transform="translate(88,88)" fill="#8E44D9"><rect x="-54" y="-15" width="108" height="30" rx="15"/><circle cx="0" cy="-42" r="17"/><circle cx="0" cy="42" r="17"/></g></g></svg>';
 const logo=(s)=>LOGO.replace('<svg ','<svg class="logo" width="'+s+'" height="'+s+'" ');
 const GRADES=[['평민','🧑‍🌾',0],['시민','🙂',1000],['학자','📜',3000],['박사','🎓',6000],['수도사','🧘',10000],['현자','🦉',16000],['도인','☯️',24000],['명인','🏅',34000],['신선','🧙',46000],['신령','✨',60000],['신의사자','👼',76000],['수학의신','🔱',95000],['절대자','👑',120000]];
-const PETS=[[0,'🥚'],[7,'🐣'],[14,'🐥'],[30,'🐤'],[60,'🐓'],[100,'🦚'],[200,'🦅'],[365,'🐉']];
+const BOXES=[[0,'📦','나무 상자','#c98f45'],[3,'🎁','리본 상자','#ff8fab'],[7,'🧰','은빛 상자','#8e9bb0'],[14,'💰','황금 상자','#f0a800'],[30,'💎','보석 상자','#2f86ff'],[60,'🔮','신비 상자','#a24dff'],[100,'🔥','불꽃 상자','#ff3d3d'],[200,'🌈','무지개 상자','#ff4fd8'],[365,'👑','전설 상자','#f0a800']];
+const PETS=BOXES.map(b=>[b[0],b[1]]);
+function boxIdx(sd){let k=0;BOXES.forEach((b,i)=>{if(sd>=b[0])k=i;});return k;}
 const pad=n=>String(n).padStart(2,'0');
 const dk=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const pdk=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
@@ -570,6 +626,9 @@ function migrate(){
     Object.keys(d.mk||{}).forEach(id=>{if(!ITEMS[id]){delete d.mk[id];ch=true;}});
   });
   if(!S.set.grade){S.set.grade=4;ch=true;}
+  if(S.tro==null){let s0=0;Object.values(S.days).forEach(d=>{s0+=(d.sets||0)*6;});S.tro=s0+Math.round((S.earned||0)/5);S.lvq=[];ch=true;}
+  if(S.set.tlim==null){S.set.tlim=30;ch=true;}
+  if(S.keys==null){S.keys=0;ch=true;}
   if(!S.set.gset&&!ASK_GRADE){S.set.gset=1;ch=true;}
   const t=S.days[dk()];
   if(t&&t.L.length<(S.set.daily||17)){activeList(S.set.daily||17).forEach(id=>{if(!t.L.includes(id)&&t.L.length<(S.set.daily||17)){t.L.push(id);ch=true;}});}
@@ -607,24 +666,25 @@ function toast(m){const t=document.createElement('div');t.className='toast';t.te
 function modal(h,cls=''){closeModal();const m=document.createElement('div');m.className='mdl';m.id='mdl';m.innerHTML=`<div class="mc ${cls}">${h}</div>`;document.body.appendChild(m);}
 function closeModal(){const m=$('#mdl');if(m)m.remove();}
 function drawer(){
-  const g=GRADES[gradeOf(S.earned)];
+  const g=GRADES[gradeOf(S.tro||0)];
   const m=document.createElement('div');m.className='dim';m.id='dim';m.onclick=e=>{if(e.target===m)m.remove();};
   m.innerHTML=`<div class="dwrap"><div class="drawer"><div class="dh"><div style="font-size:34px">${g[1]}</div><div class="nm">${KID}</div><div style="font-size:14px;margin-top:4px">${g[0]} · ${S.pts.toLocaleString()}P</div></div><div class="dl">
-  <button onclick="nav('home')">📒 연산학습</button><button onclick="nav('cur')">🗂️ 커리큘럼</button><button onclick="nav('stat')">📅 연산통계</button><button onclick="nav('my')">🏅 내 정보 · 등급</button><button onclick="nav('about')">💡 조안호 연산이란?</button><button onclick="nav('report')">📊 월간 학습 보고서</button><button onclick="nav('parent')">🔒 부모님 설정</button></div></div></div>`;
+  <button onclick="nav('home')">📒 연산학습</button><button onclick="nav('cur')">🗂️ 커리큘럼</button><button onclick="nav('stat')">📅 연산통계</button><button onclick="nav('my')">🏅 내 정보 · 등급</button><button onclick="nav('col')">🦸 캐릭터 모음</button><button onclick="nav('battle')">⚔️ 배틀연산 (🔑 ${S.keys||0})</button><button onclick="nav('about')">💡 조안호 연산이란?</button><button onclick="nav('report')">📊 월간 학습 보고서</button><button onclick="nav('parent')">🔒 부모님 설정</button></div></div></div>`;
   document.body.appendChild(m);
 }
 function nav(v){const d=$('#dim');if(d)d.remove();go(v);}
-function go(v){VIEW=v;stopTimer();({home,cur:curView,stat:statView,my:myView,about:aboutView,report:reportView,parent:parentView,missed:missedView})[v]();}
+function go(v){VIEW=v;stopTimer();({home,cur:curView,stat:statView,my:myView,about:aboutView,report:reportView,parent:parentView,missed:missedView,col:colView,battle:btLobby})[v]();}
 function stk(n){let s='';for(let i=0;i<6;i++)s+=i<n?'<b>●</b>':'●';return `<span class="stk">${s}</span>`;}
 
 // ---------- 홈 (조안호 연산학습) ----------
 function home(){
-  const t=dk(),d=ensureToday(),miss=missedList(),g=GRADES[gradeOf(S.earned)];
+  const t=dk(),d=ensureToday(),miss=missedList(),g=GRADES[gradeOf(S.tro||0)];
   const met=diffD(S.start,t)+1;
   let h=topbar(`${KID} 연산학습`,{logo:1,right:`<button class="ib" onclick="go('stat')" title="연산통계">📅</button>`});
   const done=d?d.L.filter(id=>d.D[id]&&d.D[id].c).length:0,tot=d?d.L.length:0;
   h+=`<div class="hero"><div class="card2" onclick="document.getElementById('todayList')&&document.getElementById('todayList').scrollIntoView({behavior:'smooth'})"><span class="pill">오늘 학습</span><div class="big">${isSun(t)?'쉬는 날':`${done} / ${tot} 건`}</div></div><div class="card2" onclick="go('missed')"><span class="pill">밀린 학습</span><div class="big o">${miss.length} 건</div></div></div>`;
-  h+=`<div class="strip"><span class="chip">${g[1]} ${g[0]}</span><span class="chip">💰 ${S.pts.toLocaleString()}P</span><span>우리 만난 지 <b>${met}일째</b></span></div>`;
+  h+=`<div class="strip"><span class="chip">💰 ${S.pts.toLocaleString()}P</span><span>우리 만난 지 <b>${met}일째</b></span></div>`;
+  h+=lvRow();
   if(isSun(t)){
     h+=`<div class="empty">🌞 오늘은 <b>일요일</b>, 쉬는 날이에요!<br>조안호 연산은 일요일에 쉬어요.<br>밀린 학습이 있다면 해도 좋아요.</div>`;
   }else{
@@ -662,12 +722,10 @@ function concept(id){
 }
 function greetOnce(){
   const t=dk();if(S.seen===t)return;S.seen=t;saveLocal();
-  const n=diffD(S.start,t)+1,sd=studyDays(),p=petOf(sd);
-  let msg;
-  if(sd<7){msg=sd===0?'알이 하나 있어요. 매일 연산을 하면 알이 깨어나요!':`알이 잘 안 깨져요 ㅠㅠ<br>${7-sd}일만 더 하면 날 볼 수 있을 거예요.`;}
-  else if(sd<14) msg='드디어 태어났어요! 매일 만나서 같이 크자!';
-  else msg=`우리 벌써 ${sd}일이나 같이 공부했어요!<br>계속 쑥쑥 자라는 중이에요.`;
-  modal(`<div class="greet"><div class="cnt">우리 만난 지 <b>${n}일째</b></div><div class="egg">${p[1]}</div><div class="msg">${msg}</div><div class="acts"><button class="btn w g" onclick="closeModal()">확인</button></div></div>`);
+  const n=diffD(S.start,t)+1,sd=studyDays(),bi=boxIdx(sd),bx=BOXES[bi],nx=BOXES[bi+1],c=CHARS[lvOf()];
+  let msg=sd===0?'모험 시작! 매일 연산을 하면 상자가 점점 좋아져요!':`함께 공부한 날 ${sd}일! ${bx[2]}를 열었어요.`;
+  if(nx) msg+=`<br>${nx[0]-sd}일만 더 하면 <b>${nx[2]}</b>!`;
+  modal(`<div class="greet"><div class="cnt">연산 모험 <b>${n}일째</b></div><div class="chest" style="--bc:${bx[3]}"><div class="lid"></div><div class="bd"><span>${bx[1]}</span></div><div class="pop">${c[0]}</div></div><div class="bxn" style="color:${bx[3]}">${bx[2]}</div><div class="msg">${msg}</div><div class="gfr">오늘의 친구 <b>${esc(c[1])}</b></div><div class="acts"><button class="btn w g" onclick="closeModal()">확인</button></div></div>`);
 }
 
 // ---------- 문제 풀기 ----------
@@ -687,7 +745,7 @@ function renderSet(){
   h+=`<div class="tm" id="tm">⏱ ${c.t0?Math.floor((Date.now()-c.t0-c.pause)/1000):0}초 / 통과 ${fmtT(pt)}</div>`;
   const long=p.q.replace(/<[^>]+>/g,'').length>34&&!p.q.includes('<svg');
   const qi=p.choices?null:inlineQ(p);
-  h+=`<div class="qa${long?' long':''}" id="qa">${qi?`<div class="eq">${qi}</div>`:p.q}</div>`;
+  h+=`<div class="qa${long?' long':''}" id="qa">${qi?`<div class="eq">${qi}</div>`:(p.choices&&p.q.includes('class="oc"')?`<div class="cmpq">${p.q}</div>`:p.q)}</div>`;
   if(p.choices){
     h+=`<div class="wr">${wrongDots()}</div><div class="chs" style="grid-template-columns:repeat(${p.choices.length>3?2:p.choices.length},1fr)">${p.choices.map((ch,i)=>`<button onclick="choose(${i},this)">${esc(ch)}</button>`).join('')}</div>`;
   }else{
@@ -942,12 +1000,12 @@ function studyStreak(){const t=dk();let x=isSun(t)?addD(t,-1):t;if(!isSun(t)&&da
 
 // ---------- 내 정보 / 등급 ----------
 function myView(){
-  const gi=gradeOf(S.earned),g=GRADES[gi],ng=GRADES[gi+1],sd=studyDays(),p=petOf(sd);
+  const gi=gradeOf(S.tro||0),g=GRADES[gi],ng=GRADES[gi+1],sd=studyDays(),p=petOf(sd);
   let h=topbar('내 정보 · 등급');
-  h+=`<div class="hero" style="flex-direction:column;align-items:center;text-align:center"><div style="font-size:64px">${g[1]}</div><div style="font-size:22px;font-weight:900">${KID} · ${g[0]}</div><div style="margin-top:4px">💰 ${S.pts.toLocaleString()}P <span style="color:#7a5a00;font-size:13px">(누적 ${S.earned.toLocaleString()}P)</span></div>${ng?`<div style="width:80%;margin-top:10px"><div class="bar" style="height:10px"><i style="width:${Math.min(100,(S.earned-g[2])/(ng[2]-g[2])*100)}%"></i></div><div style="font-size:12px;margin-top:4px">${ng[0]}까지 ${(ng[2]-S.earned).toLocaleString()}P</div></div>`:''}</div>`;
+  h+=`<div class="hero" style="flex-direction:column;align-items:center;text-align:center"><div style="font-size:64px">${g[1]}</div><div style="font-size:22px;font-weight:900">${KID} · ${g[0]}</div><div style="margin-top:4px">💰 ${S.pts.toLocaleString()}P <span style="color:#7a5a00;font-size:13px">(누적 ${S.earned.toLocaleString()}P)</span></div>${ng?`<div style="width:80%;margin-top:10px"><div class="bar" style="height:10px"><i style="width:${Math.min(100,((S.tro||0)-g[2])/(ng[2]-g[2])*100)}%"></i></div><div style="font-size:12px;margin-top:4px">${ng[0]}까지 🏆${(ng[2]-(S.tro||0)).toLocaleString()}</div></div>`:''}</div>`;
   h+=`<div class="statgrid"><div class="sg"><div class="k">우리 만난 지</div><div class="v">${diffD(S.start,dk())+1}<small>일째</small></div></div><div class="sg"><div class="k">함께 공부한 날 ${p[1]}</div><div class="v">${sd}<small>일</small></div></div></div>`;
-  h+=`<div class="sec">13단계 승급</div><div class="grades">`;
-  GRADES.forEach((x,i)=>{h+=`<div class="gr ${i===gi?'on':i>gi?'lock':''}"><span class="e">${x[1]}</span><span>${i+1}. ${x[0]}</span><small>${x[2].toLocaleString()}P</small></div>`;});
+  h+=`<div class="sec">${GRADES.length}단계 레벨 · 캐릭터 <small onclick="go('col')" style="color:#2a49b8;cursor:pointer">모음 보기 ›</small></div><div class="grades">`;
+  GRADES.forEach((x,i)=>{h+=`<div class="gr ${i===gi?'on':i>gi?'lock':''}"><span class="e">${x[1]}</span><span>${i+1}. ${x[0]}</span><small>🏆${x[2].toLocaleString()}</small></div>`;});
   h+=`</div><div class="sec">포인트 받는 법</div><div style="padding:0 18px 10px;font-size:14px;line-height:1.8;color:#444">• 오늘 학습을 모두 끝내면 <b>100P</b><br>• 한 항목을 완전통과하면 <b>100P</b> (6일 연속 통과 또는 평균 4.7점 이상)<br>• 모은 포인트는 부모님과 약속한 선물로 바꿔요</div>`;
   const pl=S.plog.slice(-15).reverse();
   h+=`<div class="sec">최근 포인트 기록</div><div class="box">${pl.length?pl.map(x=>`<div class="row" style="cursor:default"><div class="ri"><div class="rn" style="font-size:14px">${esc(x.w)}</div><div class="rs">${x.d}</div></div><b style="color:${x.a<0?'#E5484D':'#18A058'}">${x.a>0?'+':''}${x.a}P</b></div>`).join(''):'<div class="empty" style="padding:14px">아직 기록이 없어요.</div>'}</div>`;
@@ -1024,6 +1082,7 @@ function parentView(){
   let h=topbar('부모님 설정');
   h+=`<div class="sec">학습 설정</div>
   <div class="field"><span>학년<br><small style="color:#888">바꾸면 하루 세트 수도 학년에 맞춰져요</small></span><select onchange="setGrade(+this.value)">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}"${(S.set.grade||4)===g?' selected':''}>${lvName(g)}</option>`).join('')}</select></div>
+  <div class="field"><span>하루 사용 시간<br><small style="color:#888">다 쓰면 '오늘은 여기까지' 화면이 나와요</small></span><select onchange="S.set.tlim=+this.value;save();useRecheck();toast('저장했어요')">${[[0,'끄기'],[15,'15분'],[20,'20분'],[30,'30분'],[40,'40분'],[50,'50분'],[60,'60분'],[90,'90분'],[120,'120분']].map(([v,l])=>`<option value="${v}"${useLim()===v?' selected':''}>${l}</option>`).join('')}</select></div>
   <div class="field"><span>하루 세트 수<br><small style="color:#888">조안호 기준: 1학년 10 · 2~3학년 15 · 4학년 17 · 5학년↑ 20</small></span><select onchange="S.set.daily=+this.value;resetTodayList();save();toast('저장했어요')">${[10,12,15,17,20].map(v=>`<option${S.set.daily===v?' selected':''}>${v}</option>`).join('')}</select></div>
   <div class="field"><span>통과 시간 여유<br><small style="color:#888">손이 느린 기기라면 늘려 주세요</small></span><select onchange="S.set.tmul=+this.value;save();toast('저장했어요')">${[[1,'기본'],[1.2,'+20%'],[1.5,'+50%'],[2,'2배']].map(([v,l])=>`<option value="${v}"${S.set.tmul===v?' selected':''}>${l}</option>`).join('')}</select></div>
   <div class="field"><span>효과음</span><select onchange="S.set.sound=this.value==='1';save()"><option value="1"${S.set.sound?' selected':''}>켜기</option><option value="0"${!S.set.sound?' selected':''}>끄기</option></select></div>
@@ -1065,9 +1124,185 @@ document.addEventListener('keydown',e=>{
 // ---------- 시작 ----------
 function boot(){
   load(()=>{
-    const sp=$('#splash');setTimeout(()=>{if(sp)sp.remove();if(ASK_GRADE&&!S.set.gset){render(topbar(APP,{logo:1}));gradeAsk();}else go('home');},600);
+    const sp=$('#splash');setTimeout(()=>{if(sp)sp.remove();useInit();if(ASK_GRADE&&!S.set.gset){render(topbar(APP,{logo:1}));gradeAsk();}else go('home');},600);
   });
 }
+// ================= 레벨 · 캐릭터 모음 =================
+const RAR=[['희귀','#2fbf4a'],['초희귀','#2f86ff'],['영웅','#a24dff'],['신화','#ff3d3d'],['전설','#f0a800'],['울트라 전설','#ff4fd8']];
+const CHARS=[
+ ['🐣','삐약 덧셈이',0],['🐰','깡총 뺄셈이',0],['🐸','개굴 셈쟁이',0],['🐶','멍멍 보수',0],['🐱','냥냥 구구',0],['🐹','햄찌 계산기',0],
+ ['🦊','여우 짝꿍',0],['🐼','판다 더하기',0],['🐨','코알라 빼기',0],['🐧','펭귄 나누기',0],['🐻','곰돌 곱하기',0],['🦔','고슴 분수',0],
+ ['🦁','사자 백점',1],['🐯','호랑 십진',1],['🦄','유니콘 소수',1],['🐬','돌고래 비율',1],['🦉','부엉 약수',1],['🐙','문어 배수',1],
+ ['🦖','공룡 거듭제곱',1],['🐲','꼬마용 방정식',1],['🦋','나비 대칭',1],['🐺','늑대 부등호',1],
+ ['🤖','로봇 계산왕',2],['🧙','마법사 수리',2],['🥷','닌자 암산',2],['🦸','히어로 만점',2],['🧛','밤의 소인수',2],['👽','외계인 좌표',2],['🧜','인어 무한',2],
+ ['🐉','청룡 수호자',3],['🦅','독수리 함수',3],['🔥','불꽃 파이',3],['🌊','파도 제곱근',3],
+ ['⚡','번개 수학왕',4],['🌟','별빛 대마왕',4],['👑','연산의 황제',5]
+];
+const LV_T=i=>Math.round(20*Math.pow(i,1.8)/10)*10;
+GRADES.length=0;CHARS.forEach((c,i)=>GRADES.push(['Lv.'+(i+1)+' '+c[1],c[0],LV_T(i)]));
+function lvOf(){return gradeOf(S.tro||0);}
+function rarTag(r){return '<span class="rtag" style="background:'+RAR[r][1]+'">'+RAR[r][0]+'</span>';}
+function chCard(i,own,big){const c=CHARS[i],col=RAR[c[2]][1];
+  return '<div class="chc'+(own?'':' lk')+(big?' big':'')+'" style="--rc:'+col+'"><div class="che">'+c[0]+'</div><div class="chn">'+(own?esc(c[1]):'???')+'</div><div class="chl">Lv.'+(i+1)+(own?' '+rarTag(c[2]):' · 🏆'+LV_T(i))+'</div></div>';}
+function lvProg(){const t=S.tro||0,i=lvOf(),a=LV_T(i),b=i+1<CHARS.length?LV_T(i+1):null;return {i,t,a,b,pct:b?Math.min(100,(t-a)/(b-a)*100):100};}
+function lvRow(){const p=lvProg(),c=CHARS[p.i];
+  return '<div class="lvrow"><div class="lva" style="--rc:'+RAR[c[2]][1]+'" onclick="go(\'col\')">'+c[0]+'</div><div class="lvm" onclick="go(\'col\')"><div class="lvn"><b>Lv.'+(p.i+1)+'</b> '+esc(c[1])+'</div><div class="lvb"><i style="width:'+p.pct+'%"></i></div><div class="lvs">🏆 '+p.t.toLocaleString()+(p.b?' / '+p.b.toLocaleString()+' · 다음 친구까지 '+(p.b-p.t).toLocaleString():' · 모두 모았어요!')+'</div></div>'+
+  '<button class="lvk" onclick="go(\'battle\')">🔑 '+(S.keys||0)+'<small>배틀연산</small></button></div>';}
+function colView(){const p=lvProg();
+  let h=topbar('캐릭터 모음',{back:"go('home')"});
+  h+='<div class="colhd">'+chCard(p.i,true,true)+'<div class="colin"><div style="font-size:15px;color:#666">모은 친구</div><div style="font-size:30px;font-weight:900">'+(p.i+1)+' <small style="font-size:16px;color:#999">/ '+CHARS.length+'</small></div><div class="lvb" style="margin-top:8px"><i style="width:'+p.pct+'%"></i></div><div style="font-size:12.5px;color:#777;margin-top:4px">🏆 '+p.t.toLocaleString()+(p.b?' · 다음 친구까지 🏆'+(p.b-p.t).toLocaleString():'')+'</div></div></div>';
+  h+='<div class="colhow">세트를 끝내면 🏆 트로피! 통과 10 · 완료 5 · 실패 2 · 완전통과 +30 · 오늘 학습 완료 +20</div><div class="colg">';
+  CHARS.forEach((c,i)=>{h+=chCard(i,i<=p.i,false);});
+  render(h+'</div>');
+}
+function fanfare(){if(!S.set.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const n=[523,659,784,1047,784,1047],t0=AC.currentTime;n.forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=t0+k*.13,d=k===n.length-1?.6:.16;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.12,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d+.05);});}catch(e){}}
+function confettiFx(){const w=document.createElement('div');w.className='cfw';const em=['🎉','✨','⭐','🎊','💥','🏆'];for(let k=0;k<36;k++){const s=document.createElement('span');s.textContent=em[k%em.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*.6)+'s';s.style.fontSize=(18+Math.random()*18)+'px';w.appendChild(s);}document.body.appendChild(w);setTimeout(()=>w.remove(),2600);}
+function lvUpShow(){
+  if(!S.lvq||!S.lvq.length||$('#mdl')||VIEW!=='home'||(window.USE&&USE.locked))return;
+  const i=S.lvq.shift();save();const c=CHARS[i];
+  modal('<div class="lvup"><div class="lvt">레벨 업! Lv.'+(i+1)+'</div><div class="lvs2">새 친구를 얻었어요!</div>'+chCard(i,true,true)+'<div class="acts"><button class="btn g" onclick="closeModal();go(\'col\')">모음 보기</button><button class="btn o" onclick="closeModal()">좋아요!</button></div></div>');
+  fanfare();confettiFx();
+}
+(function(){const _cm=closeModal;closeModal=function(){_cm();if(VIEW==='home'&&S&&S.lvq&&S.lvq.length)setTimeout(lvUpShow,250);};})();
+
+// ================= 트로피 · 열쇠 =================
+(function(){const _rec=record;record=function(c,res){
+  const lv0=lvOf();const ev=_rec(c,res);
+  let add=res.failed?2:res.passed?10:5;if(ev.full)add+=30;if(ev.dayDone)add+=20;
+  S.tro=(S.tro||0)+add;const lv1=lvOf();
+  if(lv1>lv0){S.lvq=S.lvq||[];for(let k=lv0+1;k<=lv1;k++)S.lvq.push(k);}
+  let msg='🏆 +'+add;
+  if(c.mode==='today'){const d=S.days[dk()];if(d){const cnt=d.L.filter(id=>d.D[id]&&d.D[id].c).length,sh=Math.floor(cnt/10);S.kd=S.kd||{};const g=S.kd[dk()]||0;
+    if(sh>g){S.keys=(S.keys||0)+(sh-g);S.kd[dk()]=sh;msg+=' · 🔑 열쇠 '+(sh-g)+'개!';Object.keys(S.kd).sort().slice(0,-10).forEach(k=>delete S.kd[k]);}}}
+  save();setTimeout(()=>toast(msg),300);
+  return ev;
+};})();
+
+// ================= 배틀연산 (열쇠 1개 = 1판) =================
+const BT_TIME=120;
+let BT=null;
+function btPool(){
+  const gr=S.set.grade||4,ids=[],last=activeList(1)[0],li=last?ORDER.indexOf(last):ORDER.length-1;
+  ORDER.slice(0,Math.max(li+6,12)).forEach(id=>{const it=ITEMS[id];if(!it||it.genSet||(it.lv&&it.lv>gr)||it.sec==='한줄개념')return;ids.push(id);});
+  return ids.slice(-24);
+}
+function btFallback(){const gr=S.set.grade||4,a=R(2,gr<=2?9:gr<=4?19:49),b=R(2,9),k=R(0,gr<=2?1:3);
+  if(k===0)return {q:a+' + '+b+' = ?',ans:a+b};if(k===1)return {q:(a+b)+' − '+b+' = ?',ans:a};if(k===2)return {q:a%10+' × '+b+' = ?',ans:(a%10)*b};return {q:(a%10||2)*b+' ÷ '+b+' = ?',ans:(a%10||2)};}
+function btQ(){
+  const pool=btPool();
+  for(let t=0;t<30&&pool.length;t++){
+    const it=ITEMS[pool[R(0,pool.length-1)]];let p;try{p=it.gen();}catch(e){continue;}
+    if(!p||/<svg|<table|class="dots"/.test(p.q))continue;
+    const plain=p.q.replace(/<div class="qs">[\s\S]*$/,'');
+    if(p.choices&&p.choices.length>=2&&p.choices.length<=4)return {q:plain,opts:p.choices.slice(),ans:p.ans};
+    if(p.slots&&p.slots.length===1&&!p.frac&&/^-?\d+(\.\d+)?$/.test(p.slots[0].v)){
+      const v=+p.slots[0].v,dec=(p.slots[0].v.split('.')[1]||'').length,st=dec?Math.pow(10,-dec):1,set=new Set([p.slots[0].v]),opts=[p.slots[0].v];
+      let g=0;while(opts.length<4&&g<60){g++;const d=(R(1,g<20?3:9))*(Math.random()<.5?-1:1)*st*(Math.random()<.3?10:1);const w=(v+d).toFixed(dec);if(!set.has(w)&&(+w>=0||v<0)){set.add(w);opts.push(w);}}
+      if(opts.length<4)continue;const sh=opts.sort(()=>Math.random()-.5);return {q:plain.replace(/<i class="bx[^"]*"><\/i>/g,'<span class="bq">?</span>'),opts:sh,ans:sh.indexOf(p.slots[0].v)};
+    }
+  }
+  const f=btFallback(),set=new Set([f.ans]);const opts=[f.ans];while(opts.length<4){const w=f.ans+R(1,6)*(Math.random()<.5?-1:1);if(w>=0&&!set.has(w)){set.add(w);opts.push(w);}}
+  const sh=opts.sort(()=>Math.random()-.5);return {q:f.q,opts:sh.map(String),ans:sh.indexOf(f.ans)};
+}
+function btLobby(msg){
+  stopBt();const own=lvOf();S.bsel=Math.min(S.bsel||0,own);const c=CHARS[S.bsel];
+  let h=topbar('⚔️ 배틀연산',{back:"go('home')"});
+  h+='<div class="bthd">'+(msg?'<div class="btmsg">'+msg+'</div>':'')+'<div class="btk">🔑 열쇠 <b>'+(S.keys||0)+'</b>개 <span>· 최고 기록 💎'+(S.bbest||0)+'</span></div><div class="bttip">오늘 학습 세트를 10개 끝낼 때마다 열쇠 1개! 열쇠 1개로 1판(2분).<br>문제를 맞히면 앞으로 달려요. 틀리면 괴물이 가까워져요. 🏁까지 도망치면 다음 판!</div>'+
+  '<button class="btn o btgo" '+((S.keys||0)>0?'':'disabled')+' onclick="btStart()">'+((S.keys||0)>0?'🔑 1개 쓰고 시작!':'열쇠가 없어요')+'</button></div>';
+  h+='<div class="sec">내 캐릭터 고르기 <small>희귀도가 높을수록 빨라요</small></div><div class="colg">';
+  CHARS.forEach((x,i)=>{h+=i<=own?'<div onclick="S.bsel='+i+';save();btLobby()" class="btpick'+(i===S.bsel?' on':'')+'">'+chCard(i,true,false)+'</div>':chCard(i,false,false);});
+  render(h+'</div>');
+}
+function stopBt(){if(BT){BT.run=false;cancelAnimationFrame(BT.raf);}}
+function btStart(){
+  if(!(S.keys>0))return;S.keys--;save();
+  const c=CHARS[S.bsel||0];
+  BT={run:true,t0:performance.now(),left:BT_TIME,p:12,e:0,es:2.2,round:1,gems:0,combo:0,sup:0,stun:0,q:null,lock:false,pend:null,raf:0,sp:1+c[2]*0.08,ok:0,ng:0,last:performance.now()};
+  VIEW='battle';
+  render(topbar('⚔️ 배틀연산',{back:'btQuit()'})+'<div class="bt"><div class="bthud"><span id="btT">⏱ 120</span><span id="btG">💎 0</span><span id="btR">1판</span></div><div class="btlane" id="btL"><div class="btgoal">🏁</div><div class="btme" id="btMe">'+c[0]+'</div><div class="btfoe" id="btFoe">👾</div></div><div class="btsup"><i id="btS"></i></div><div class="btq" id="btQ"></div><div class="btopts" id="btO"></div><div class="btkey">키보드 1~4로도 골라요</div></div>');
+  btNext();BT.raf=requestAnimationFrame(btLoop);
+}
+function btQuit(){if(BT&&BT.run)btEnd('quit');else go('home');}
+function btNext(){BT.q=btQ();BT.lock=false;$('#btQ').innerHTML=BT.q.q;$('#btO').innerHTML=BT.q.opts.map((o,i)=>'<button onclick="btAns('+i+',this)"><i>'+(i+1)+'</i>'+esc(o)+'</button>').join('');if(BT.pend!=null){const k=BT.pend;BT.pend=null;btAns(k);}}
+function btAns(i,el){
+  if(!BT||!BT.run)return;if(BT.lock||!BT.q){BT.pend=i;return;}
+  BT.lock=true;const bs=document.querySelectorAll('#btO button'),ok=i===BT.q.ans;
+  if(bs[BT.q.ans])bs[BT.q.ans].classList.add('good');
+  if(ok){BT.ok++;BT.combo++;const g=1+(BT.combo>=5?2:BT.combo>=3?1:0);BT.gems+=g;BT.p=Math.min(100,BT.p+7*BT.sp);BT.sup=Math.min(4,BT.sup+1);beep(true);btFloat('+'+g+'💎');
+    if(BT.sup>=4){BT.sup=0;BT.stun=3;BT.e=Math.max(0,BT.e-8);btFloat('💥 슈퍼! 괴물 기절');}}
+  else{BT.ng++;BT.combo=0;if(bs[i])bs[i].classList.add('bad');BT.e=Math.min(BT.p,BT.e+7);beep(false);}
+  btDraw();
+  if(BT.p>=100){BT.gems+=10;btFloat('🏁 성공! +10💎');BT.round++;BT.p=12;BT.e=0;BT.es+=0.6;}
+  setTimeout(()=>{if(BT&&BT.run)btNext();},ok?260:650);
+}
+function btFloat(t){const L=$('#btL');if(!L)return;const f=document.createElement('div');f.className='btfl';f.textContent=t;L.appendChild(f);setTimeout(()=>f.remove(),900);}
+function btLoop(now){
+  if(!BT||!BT.run)return;const dt=Math.min(.1,(now-BT.last)/1000);BT.last=now;
+  BT.left=BT_TIME-(now-BT.t0)/1000;
+  if(BT.stun>0)BT.stun-=dt;else BT.e+=BT.es*dt;
+  if(BT.e>=BT.p){btDraw();btEnd('caught');return;}
+  if(BT.left<=0){btDraw();btEnd('time');return;}
+  btDraw();BT.raf=requestAnimationFrame(btLoop);
+}
+function btDraw(){const me=$('#btMe'),fo=$('#btFoe');if(!me)return;me.style.left=BT.p+'%';fo.style.left=Math.max(0,BT.e)+'%';fo.classList.toggle('stun',BT.stun>0);
+  $('#btT').textContent='⏱ '+Math.max(0,Math.ceil(BT.left));$('#btG').textContent='💎 '+BT.gems;$('#btR').textContent=BT.round+'판';$('#btS').style.width=(BT.sup/4*100)+'%';}
+function btEnd(why){
+  if(!BT)return;BT.run=false;cancelAnimationFrame(BT.raf);
+  const g=BT.gems,best=g>(S.bbest||0);if(best)S.bbest=g;
+  const lv0=lvOf(),tr=Math.min(15,Math.floor(g/3));S.tro=(S.tro||0)+tr;const lv1=lvOf();if(lv1>lv0){S.lvq=S.lvq||[];for(let k=lv0+1;k<=lv1;k++)S.lvq.push(k);}
+  save();
+  const head=why==='caught'?'😱 괴물에게 잡혔어요!':why==='time'?'⏰ 시간 끝!':'그만했어요';
+  modal('<div style="text-align:center"><div style="font-size:22px;font-weight:900">'+head+'</div><div style="font-size:40px;margin:10px 0">💎 '+g+'</div><div>맞힘 '+BT.ok+' · 틀림 '+BT.ng+' · '+BT.round+'판까지</div>'+(best?'<div style="color:#f0a800;font-weight:900;margin-top:6px">🎉 최고 기록!</div>':'')+(tr?'<div style="margin-top:6px">🏆 트로피 +'+tr+'</div>':'')+'<div class="acts"><button class="btn g" onclick="closeModal();BT=null;go(\'home\')">홈으로</button><button class="btn o" onclick="closeModal();BT=null;btLobby()">'+((S.keys||0)>0?'한 판 더 (🔑 '+S.keys+')':'로비로')+'</button></div></div>');
+  if(best)fanfare();
+}
+document.addEventListener('keydown',e=>{
+  if(VIEW!=='battle'||!BT||!BT.run||e.repeat)return;
+  const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||'')||/^([1-4])$/.exec(e.key||'');if(!m)return;
+  e.preventDefault();btAns(+m[1]-1);
+},true);
+
+// ================= 하루 사용 시간 제한 =================
+let USE=null;
+function useLim(){return S&&S.set?(S.set.tlim==null?30:S.set.tlim):30;}
+function useLeft(){return useLim()*60-(USE?USE.sec:0);}
+function useInit(){
+  if(USE)return;const t=dk();if(!S.use||S.use.d!==t)S.use={d:t,s:0};
+  USE={sec:S.use.s,act:Date.now(),warned:false,locked:false,n:0};
+  ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{USE.act=Date.now();},{passive:true}));
+  setInterval(useTick,5000);setInterval(useBadge,1000);useBadge();useCheck();
+}
+function useTick(){
+  if(!USE||USE.locked)return;const t=dk();
+  if(S.use.d!==t){S.use={d:t,s:0};USE.sec=0;USE.warned=false;}
+  if(!useLim()){useBadge();return;}
+  if(document.visibilityState!=='visible'||Date.now()-USE.act>120000)return;
+  USE.sec+=5;S.use.s=USE.sec;USE.n+=5;saveLocal();if(USE.n>=60){USE.n=0;save();}
+  useBadge();useCheck();
+}
+function useBadge(){
+  let b=document.getElementById('useB');
+  if(!useLim()){if(b)b.remove();return;}
+  if(!b){b=document.createElement('div');b.id='useB';b.className='use-b';document.body.appendChild(b);}
+  const m=Math.max(0,Math.ceil(useLeft()/60));b.textContent='⏱ 오늘 남은 시간 '+m+'분';b.classList.toggle('low',m<=5);
+}
+function useBusy(){return (VIEW==='set'&&CUR&&!CUR.done)||(VIEW==='battle'&&BT&&BT.run);}
+function useCheck(){
+  if(!useLim()||!USE)return;const left=useLeft();
+  if(left<=120&&left>0&&!USE.warned){USE.warned=true;toast('⏰ 오늘 연산 시간이 2분 남았어요! 마무리해요');}
+  if(left<=0&&!(useBusy()&&left>-180))useLock();
+}
+function useLock(){
+  if(USE.locked)return;USE.locked=true;stopTimer();stopBt();BT=null;CUR=null;closeModal();const dm=$('#dim');if(dm)dm.remove();
+  save();useShow();
+}
+function useShow(){
+  const d=S.days[dk()],done=d?d.L.filter(id=>d.D[id]&&d.D[id].c).length:0;
+  VIEW='lock';
+  render('<div class="use-lock"><div style="font-size:72px">⏰</div><h2>오늘은 여기까지!</h2><p>오늘 <b>'+useLim()+'분</b> 동안 정말 열심히 했어요.<br>눈도 쉬고, 몸도 움직이고, 내일 또 만나요! 👋</p><div class="use-sum">✅ 오늘 끝낸 세트 <b>'+done+'개</b> · 🏆 '+(S.tro||0).toLocaleString()+'</div><p class="use-tip">내일 다시 '+useLim()+'분이 생겨요 🌙</p><button class="btn w" style="margin-top:18px;font-size:13px" onclick="parentOK=false;VIEW=\'parent\';parentView()">부모님 설정</button></div>');
+}
+function useRecheck(){if(USE&&USE.locked&&(!useLim()||useLeft()>0)){USE.locked=false;USE.warned=useLeft()<=120;}useBadge();}
+(function(){const _g=go;go=function(v){if(USE&&USE.locked&&v!=='parent'){useShow();return;}const r=_g(v);if(v==='home'&&S&&S.lvq&&S.lvq.length)setTimeout(lvUpShow,350);if(USE&&!USE.locked&&!useBusy())useCheck();return r;};})();
+
 // ---------- 폰 뒤로가기: 바로 앞 화면으로 ----------
 const NAV={stack:[],armed:false,silent:false};
 function hPush(){try{if(HAS_GS&&google.script.history)google.script.history.push({nav:Date.now()},{}, '');else history.pushState({nav:Date.now()},'');}catch(e){}}
@@ -1076,6 +1311,9 @@ function navGo(v){NAV.silent=true;try{go(v);}finally{NAV.silent=false;}}
 function navBack(){
   const d=$('#dim');if(d){d.remove();return true;}
   if(VIEW==='set'&&CUR&&CUR.done){closeModal();CUR=null;NAV.stack=[];navGo('home');return true;}
+  if(VIEW==='lock')return false;
+  if(VIEW==='battle'&&BT&&BT.run){btEnd('quit');return true;}
+  if(VIEW==='battle'&&BT&&!BT.run&&$('#mdl')){closeModal();BT=null;navGo('battle');return true;}
   if($('#mdl')){closeModal();return true;}
   if(VIEW==='set'&&CUR){quitSet();return true;}
   while(NAV.stack.length){const v=NAV.stack.pop();if(v&&v!==VIEW&&v!=='set'){navGo(v);return true;}}
